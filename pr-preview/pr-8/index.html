@@ -346,13 +346,7 @@ function revealEquationHashTarget() {
     return;
   }
 
-  const rawId = window.location.hash.slice(1);
-  let id = rawId;
-  try {
-    id = decodeURIComponent(rawId);
-  } catch (error) {
-    // A malformed percent-escape: look the hash up as written.
-  }
+  const id = decodeURIComponent(window.location.hash.slice(1));
   if (!id) {
     return;
   }
