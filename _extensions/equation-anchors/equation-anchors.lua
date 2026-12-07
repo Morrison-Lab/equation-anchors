@@ -175,7 +175,13 @@ function revealEquationHashTarget() {
     return;
   }
 
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
   if (!id) {
     return;
   }
@@ -295,7 +301,7 @@ local function normalize_tex(text)
 end
 
 local function is_label(inline)
-  return inline ~= nil and inline.t == "Str" and inline.text:match("^{#") ~= nil
+  return inline ~= nil and inline.t == "Str" and inline.text:match("^{#eq%-") ~= nil
 end
 
 -- A Quarto label is still the literal text `{#eq-...}` when this filter runs,
@@ -321,18 +327,21 @@ end
 
 local function wrap_unlabeled_equations(doc)
   local seen = {}
-  local function wrap(inlines)
-    for i, inline in ipairs(inlines) do
+  -- Only a paragraph's own inlines: math in a heading would carry its id
+  -- into the table of contents too, and math inside a span such as
+  -- `[$$x$$]{#eq-x}` already has a target.
+  local function wrap(block)
+    for i, inline in ipairs(block.content) do
       local unlabeled = inline.t == "Math" and inline.mathtype == "DisplayMath"
-        and not has_label(inlines, i)
+        and not has_label(block.content, i)
       if unlabeled then
         local attr = pandoc.Attr(auto_id(inline.text, seen), { "equation-anchor-auto" })
-        inlines[i] = pandoc.Span({ inline }, attr)
+        block.content[i] = pandoc.Span({ inline }, attr)
       end
     end
-    return inlines
+    return block
   end
-  return doc:walk({ Inlines = wrap })
+  return doc:walk({ Para = wrap, Plain = wrap })
 end
 
 function Pandoc(doc)
