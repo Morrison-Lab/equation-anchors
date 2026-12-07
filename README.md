@@ -23,8 +23,21 @@ filters:
 
 For HTML/revealjs output, the extension adds a left-side anchor link to every
 display equation so readers can copy a direct URL to that equation.
-Unlabeled equations receive an auto-generated `eq-anchor-N` identifier;
-labeled equations (those with an `{#eq-*}` identifier) use their existing id.
+Labeled equations (those with an `{#eq-*}` identifier) use their existing id.
+An unlabeled equation gets the id `eqn-` plus the first 8 hex digits of the
+SHA-1 of its TeX (whitespace runs collapsed), assigned at render time, such as
+`eqn-1d3c0441`.
+The id depends only on the equation itself, so adding, moving or removing
+other equations never changes it; editing the equation does.
+A repeat of the same TeX on one page gets `-2`, `-3`, ... in page order.
+Give an equation a `{#eq-*}` label when a link to it must survive edits to it.
+
+Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+in page order, which renumbered every later link when an equation was added.
+A link saved in that form still opens the Nth unlabeled equation.
+
+Opening a link to an equation inside a collapsed callout expands the callout
+and scrolls the equation into view.
 
 ## Example
 
