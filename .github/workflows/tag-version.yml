@@ -37,6 +37,9 @@ jobs:
             echo "$tag already exists at $(git rev-parse "$tag^{commit}"); nothing to do."
             exit 0
           fi
-          git tag "$tag" "$GITHUB_SHA"
+          # Tag the commit that last changed the manifest, i.e. the one that set
+          # this version, not whatever later commit triggered the run.
+          target=$(git log -1 --format=%H -- _extensions/equation-anchors/_extension.yml)
+          git tag "$tag" "$target"
           git push origin "refs/tags/$tag"
-          echo "Created $tag at $GITHUB_SHA"
+          echo "Created $tag at $target"
