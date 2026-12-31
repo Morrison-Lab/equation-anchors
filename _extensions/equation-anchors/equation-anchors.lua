@@ -214,6 +214,9 @@ function ensureEquationAnchorStyles() {
     .equation-anchor {
       position: absolute;
       left: calc(-1 * var(--equation-anchor-offset));
+      /* An older site stylesheet may set the right offset too,
+         which would stretch the link over the equation. */
+      right: auto;
       top: 50%;
       transform: translateY(-50%);
       text-decoration: none;
@@ -228,14 +231,15 @@ function ensureEquationAnchorStyles() {
       height: 0.9em;
       vertical-align: -0.125em;
     }
-    /* A callout's text starts only about 0.5em right of its colored border,
-       too little for the icon, so the icon covered part of the border.
-       Inside a callout the icon is smaller, and the equation leaves it 0.3em.
+    /* In a default or minimal callout, the text starts too close to the
+       colored border for the icon.
+       So in every callout the icon is smaller,
+       and the equation is indented 0.45em to make room for it.
        The !important rules override the inline style copied from Quarto's
        heading anchors, and the longer selector overrides the position that
        slide themes give every link. */
     .callout .equation-anchor-target {
-      padding-left: 0.3em;
+      padding-left: 0.45em;
     }
     .callout .equation-anchor-target .equation-anchor {
       position: absolute;
