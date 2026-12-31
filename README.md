@@ -21,7 +21,7 @@ filters:
   - d-morrison/equation-anchors
 ```
 
-For HTML/revealjs output, the extension adds a left-side anchor link to every
+On an HTML page, the extension adds a left-side anchor link to every
 display equation so readers can copy a direct URL to that equation.
 Labeled equations (those with an `{#eq-*}` identifier) use their existing id.
 An unlabeled equation gets the id `eqn-` plus the first 8 hex digits of the
@@ -34,10 +34,18 @@ Give an equation a `{#eq-*}` label when a link to it must survive edits to it.
 
 Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
 in page order, which renumbered every later link when an equation was added.
-A link saved in that form still opens the Nth unlabeled equation.
+On an HTML page, a link saved in that form still opens the Nth unlabeled equation.
 
 Opening a link to an equation inside a collapsed callout expands the callout
 and scrolls the equation into view.
+A link to anything else in a collapsed callout expands it and scrolls to the target.
+A link to an equation in open text puts the equation in the middle of the window.
+A link to any other target scrolls as it would without this extension.
+
+On revealjs slides, equations keep their ids but get no link icon,
+since the icon makes slides taller
+and reveal.js replaces the address of the equation with that of the slide.
+A link to an equation's id still opens the slide that holds the equation.
 
 ## Example
 
