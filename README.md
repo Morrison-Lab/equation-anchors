@@ -34,13 +34,15 @@ Give an equation a `{#eq-*}` label when a link to it must survive edits to it.
 
 Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
 in page order, which renumbered every later link when an equation was added.
-A link saved in that form still opens the Nth unlabeled equation.
-
-On revealjs slides, equations keep their ids but get no link icon,
-since reveal.js changes the address to the slide's own.
+On an HTML page, a link saved in that form still opens the Nth unlabeled equation.
 
 Opening a link to an equation inside a collapsed callout expands the callout
 and scrolls the equation into view.
+
+On revealjs slides, equations keep their ids but get no link icon,
+since the icon makes slides taller
+and reveal.js replaces the address of the equation with that of the slide.
+A link to an equation's id still opens the slide that holds the equation.
 
 ## Example
 

@@ -376,9 +376,10 @@ function Pandoc(doc)
 
   doc = wrap_unlabeled_equations(doc)
 
-  -- Slides keep the ids but get no icon. reveal.js rewrites the address to
-  -- the slide's own, so the icon's link would not lead to the equation, and
-  -- slide themes put the icon on a line of its own, which makes slides taller.
+  -- Slides keep the ids but get no icon. After a click on the icon, reveal.js
+  -- replaces the equation's address with the slide's, so a reader cannot copy
+  -- it from the address bar. Slide themes also put the icon on a line of its
+  -- own, which makes slides taller.
   if quarto.doc.is_format("revealjs") then
     return doc
   end
