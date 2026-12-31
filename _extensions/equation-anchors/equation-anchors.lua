@@ -131,9 +131,10 @@ function markCollapseTogglesExpanded(collapseEl) {
   });
 }
 
+// Returns whether it opened anything.
 function expandCollapsedAncestors(target) {
   if (!target) {
-    return;
+    return false;
   }
 
   const collapsedAncestors = [];
@@ -155,6 +156,8 @@ function expandCollapsedAncestors(target) {
 
     markCollapseTogglesExpanded(collapseEl);
   });
+
+  return collapsedAncestors.length > 0;
 }
 
 // Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
@@ -170,6 +173,12 @@ function legacyCounterTarget(id) {
   return autoTargets[Number(match[1]) - 1] || null;
 }
 
+let revealTimer = null;
+
+// The browser already lands a link to a heading or to an open box, and the
+// site's own styles say where. So scroll only for an equation, or for a target
+// that the browser could not reach because it was inside a closed box.
+// Centering every target put a long section's heading far above the window.
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
@@ -191,10 +200,15 @@ function revealEquationHashTarget() {
     return;
   }
 
-  expandCollapsedAncestors(target);
+  const opened = expandCollapsedAncestors(target);
+  const isEquation = target.classList.contains("equation-anchor-target");
+  if (!opened && !isEquation) {
+    return;
+  }
 
-  window.setTimeout(function () {
-    target.scrollIntoView({ block: "center" });
+  window.clearTimeout(revealTimer);
+  revealTimer = window.setTimeout(function () {
+    target.scrollIntoView({ block: isEquation ? "center" : "start" });
   }, 400);
 }
 
@@ -305,7 +319,11 @@ window.addEventListener("load", function () {
   alignEquationAnchorsWithDefault();
   revealEquationHashTarget();
 });
-window.addEventListener("hashchange", revealEquationHashTarget);
+window.addEventListener("hashchange", function () {
+  // A new link cancels the scroll still waiting for the last one.
+  window.clearTimeout(revealTimer);
+  revealEquationHashTarget();
+});
 </script>
 ]]
 end
