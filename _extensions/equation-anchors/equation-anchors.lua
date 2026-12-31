@@ -228,6 +228,27 @@ function ensureEquationAnchorStyles() {
       height: 0.9em;
       vertical-align: -0.125em;
     }
+    /* A callout's text starts only about 0.5em right of its colored border,
+       too little for the icon, so the icon covered part of the border.
+       Inside a callout the icon is smaller, and the equation leaves it 0.3em.
+       The !important rules override the inline style copied from Quarto's
+       heading anchors, and the longer selector overrides the position that
+       slide themes give every link. */
+    .callout .equation-anchor-target {
+      padding-left: 0.3em;
+    }
+    .callout .equation-anchor-target .equation-anchor {
+      position: absolute;
+      left: 0.3em;
+      right: auto;
+      transform: translate(-100%, -50%);
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .callout .equation-anchor-icon {
+      width: 0.7em;
+      height: 0.7em;
+    }
   `;
   document.head.appendChild(style);
 }
