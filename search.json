@@ -11,6 +11,6 @@
     "href": "example.html",
     "title": "Equation Anchors Example",
     "section": "",
-    "text": "The following unlabeled display equation should include an anchor link on the left:\n\\[\nx^2 + y^2 = z^2\n\\]\nThe following labeled display equation also gets an anchor link:\n\\[\nf(x) = \\int_{-\\infty}^{\\infty} e^{-t^2} \\, dt\n\\tag{1}\\]\nYou can also reference it as Equation 1.\nInside a callout, the link icon sits between the colored border and the equation:\n\n\n\n\n\n\nNoteThe quadratic formula\n\n\n\n\\[\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n\\]"
+    "text": "The following unlabeled display equation should include an anchor link on the left:\n\\[\nx^2 + y^2 = z^2\n\\]\nThe following labeled display equation also gets an anchor link:\n\\[\nf(x) = \\int_{-\\infty}^{\\infty} e^{-t^2} \\, dt\n\\tag{1}\\]\nYou can also reference it as Equation 1.\nInside a callout, the link icon sits between the colored border and the equation:\n\n\n\n\n\n\nNoteThe quadratic formula\n\n\n\n\\[\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n\\]\n\n\nA link to an equation in a collapsed callout opens the callout and scrolls to the equation:\n\n\n\n\n\n\nNoteA closed box\n\n\n\n\n\n\\[\ne^{i \\pi} + 1 = 0\n\\tag{2}\\]"
   }
 ]
