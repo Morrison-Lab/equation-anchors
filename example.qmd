@@ -18,3 +18,13 @@ f(x) = \int_{-\infty}^{\infty} e^{-t^2} \, dt
 $$ {#eq-gaussian}
 
 You can also reference it as @eq-gaussian.
+
+Inside a callout, the link icon sits between the colored border and the equation:
+
+::: {.callout-note}
+#### The quadratic formula
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+:::
