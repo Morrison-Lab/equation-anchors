@@ -29,7 +29,7 @@ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 $$
 :::
 
-A link to [an equation in a collapsed callout](#eq-hidden) opens the callout:
+A link to [an equation in a collapsed callout](#eq-hidden) opens the callout and scrolls to the equation:
 
 ::: {.callout-note collapse="true"}
 #### A closed box

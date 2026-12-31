@@ -38,7 +38,7 @@ On an HTML page, a link saved in that form still opens the Nth unlabeled equatio
 
 Opening a link to an equation inside a collapsed callout expands the callout
 and scrolls the equation into view.
-A link to anything else in a collapsed callout expands it too.
+A link to anything else in a collapsed callout expands it and scrolls to the target.
 A link to an equation in open text puts the equation in the middle of the window.
 A link to any other target scrolls as it would without this extension.
 
